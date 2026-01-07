@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Majharul Islam - Personal Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Reset */
+* {margin:0; padding:0; box-sizing:border-box; font-family:'Roboto', sans-serif;}
+body {background:#f0f2f5; color:#333; line-height:1.6; overflow-x:hidden;}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, #4CAF50, #1E90FF);
+    color:white;
+    padding:80px 20px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+}
+header h1 {font-size:3rem; margin-bottom:10px;}
+header p {font-size:1.2rem; opacity:0.9; min-height:24px;}
+header .socials {display:flex; justify-content:center; gap:20px; margin-top:20px;}
+header .socials a {color:white; font-size:1.5rem; transition:transform 0.3s;}
+header .socials a:hover {transform:scale(1.2);}
+
+/* Floating background bubbles */
+.bubble {
+    position:absolute;
+    border-radius:50%;
+    opacity:0.3;
+    animation: float 10s linear infinite;
+}
+@keyframes float {
+    0% {transform:translateY(100vh);}
+    100% {transform:translateY(-10vh);}
+}
+
+/* Sections */
+section {padding:60px 20px; max-width:1000px; margin:auto;}
+h2 {margin-bottom:30px; color:#1E90FF; text-align:center;}
+
+/* About */
+.about p {text-align:center; font-size:1.1rem; line-height:1.8;}
+
+/* Skills */
+.skills-container {display:flex; flex-wrap:wrap; justify-content:center; gap:15px;}
+.skill-card {
+    background:white;
+    padding:15px 25px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:transform 0.3s, box-shadow 0.3s;
+    font-weight:500;
+}
+.skill-card:hover {transform:translateY(-5px); box-shadow:0 10px 25px rgba(0,0,0,0.15);}
+
+/* Contact */
+.contact form {max-width:600px; margin:auto; display:flex; flex-direction:column; gap:15px;}
+form input, form textarea {
+    padding:12px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    transition:border 0.3s;
+}
+form input:focus, form textarea:focus {border-color:#1E90FF; outline:none;}
+form button {
+    background:#1E90FF; color:white; padding:12px; border:none; border-radius:8px;
+    cursor:pointer; font-size:1rem; transition:background 0.3s;
+}
+form button:hover {background:#0b71d0;}
+
+/* Footer */
+footer {background:#333; color:white; text-align:center; padding:25px; font-size:0.9rem;}
+
+/* Responsive */
+@media(max-width:768px){header h1{font-size:2.2rem;} h2{font-size:1.8rem;}}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Majharul Islam</h1>
+    <p id="typing"></p>
+    <div class="socials">
+        <a href="#" target="_blank">🔗</a>
+        <a href="#" target="_blank">🐱</a>
+        <a href="#" target="_blank">💼</a>
+    </div>
+    <!-- Background Bubbles -->
+    <div class="bubble" style="width:50px;height:50px;left:10%;animation-duration:12s;"></div>
+    <div class="bubble" style="width:30px;height:30px;left:30%;animation-duration:15s;"></div>
+    <div class="bubble" style="width:70px;height:70px;left:70%;animation-duration:18s;"></div>
+</header>
+
+<section class="about">
+    <h2>আমার সম্পর্কে</h2>
+    <p>আমি ওয়েব ডেভেলপমেন্ট ও ডিজাইন নিয়ে আগ্রহী। HTML, CSS, এবং JavaScript ব্যবহার করে সুন্দর ওয়েবসাইট বানাই। আমার লক্ষ্য ইন্টারনেটে শক্তিশালী পরিচয় তৈরি করা।</p>
+</section>
+
+<section id="skills">
+    <h2>আমার স্কিলস</h2>
+    <div class="skills-container">
+        <div class="skill-card">HTML</div>
+        <div class="skill-card">CSS</div>
+        <div class="skill-card">JavaScript</div>
+        <div class="skill-card">React (Basic)</div>
+        <div class="skill-card">UI/UX Design</div>
+        <div class="skill-card">Git & GitHub</div>
+    </div>
+</section>
+
+<section class="contact">
+    <h2>যোগাযোগ</h2>
+    <form onsubmit="alert('ধন্যবাদ! আপনার মেসেজ পাওয়া গেছে।'); return false;">
+        <input type="text" placeholder="আপনার নাম" required>
+        <input type="email" placeholder="আপনার ইমেইল" required>
+        <textarea rows="5" placeholder="আপনার মেসেজ" required></textarea>
+        <button type="submit">সাবমিট</button>
+    </form>
+</section>
+
+<footer>
+    &copy; 2026 Majharul Islam. All Rights Reserved.
+</footer>
+
+<script>
+// Typing Effect
+const texts = ["ওয়েব ডেভেলপার", "ডিজাইনার", "Tech Enthusiast"];
+let count = 0;
+let index = 0;
+let currentText = '';
+let letter = '';
+(function type() {
+    if(count === texts.length){count=0;}
+    currentText = texts[count];
+    letter = currentText.slice(0, ++index);
+    document.getElementById('typing').textContent = letter;
+    if(letter.length === currentText.length){count++; index=0;}
+    setTimeout(type, 150);
+})();
+</script>
+
+</body>
+</html>
